@@ -1,0 +1,9 @@
+{
+  "name": "docs-ui-colors",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A lightweight Chrome and Brave extension for recoloring the Google Docs interface.",
+  "scripts": {
+    "check": "node --check palette.js && node --check content.js && node --check popup.js && node tests/validate.mjs"
+  }
+}

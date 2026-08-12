@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Docs UI Colors</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">GOOGLE DOCS</p>
+        <h1>UI color</h1>
+        <p class="intro">Choose a calmer interface. Your document page stays unchanged.</p>
+      </header>
+
+      <div class="themes" role="radiogroup" aria-label="Google Docs interface theme">
+        <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme="default">
+          <span class="swatch swatch-default" aria-hidden="true"></span>
+          <span>
+            <strong>Google default</strong>
+            <small>Original interface</small>
+          </span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+
+        <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme="dark">
+          <span class="swatch swatch-dark" aria-hidden="true"></span>
+          <span>
+            <strong>Dark</strong>
+            <small>Low-light contrast</small>
+          </span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+
+        <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme="paper">
+          <span class="swatch swatch-paper" aria-hidden="true"></span>
+          <span>
+            <strong>Warm paper</strong>
+            <small>Soft off-white</small>
+          </span>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
+
+        <label class="custom-option" data-selected="false">
+          <input id="custom-color" type="color" value="#5c6f91" aria-label="Choose a custom interface color" />
+          <span>
+            <strong>Custom color</strong>
+            <small>Open the color wheel</small>
+          </span>
+          <span class="check" aria-hidden="true">✓</span>
+        </label>
+      </div>
+
+      <section id="recent-section" class="recent" hidden>
+        <h2>Recent colors</h2>
+        <div id="recent-colors" class="recent-colors"></div>
+      </section>
+
+      <p class="hint">Changes apply immediately to open Docs tabs.</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

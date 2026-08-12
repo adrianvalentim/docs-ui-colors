@@ -1,0 +1,343 @@
+/*
+ * Google Docs renders the document separately from its application chrome.
+ * Every selector here is intentionally limited to menus, toolbars, dialogs,
+ * controls, and side panels. Page/canvas selectors do not belong in v0.1.
+ */
+
+html[data-docs-ui-theme="dark"] {
+  --dui-surface: #202124;
+  --dui-surface-raised: #292a2d;
+  --dui-surface-hover: #35363a;
+  --dui-surface-active: #3c4043;
+  --dui-border: #4a4d51;
+  --dui-text: #e8eaed;
+  --dui-text-muted: #bdc1c6;
+  --dui-accent: #8ab4f8;
+  --dui-icon-filter: invert(89%) sepia(7%) saturate(142%) hue-rotate(169deg)
+    brightness(105%) contrast(90%);
+}
+
+html[data-docs-ui-theme="paper"] {
+  --dui-surface: #eee7da;
+  --dui-surface-raised: #f7f1e7;
+  --dui-surface-hover: #e4dac9;
+  --dui-surface-active: #d9cdbb;
+  --dui-border: #c9bcaa;
+  --dui-text: #332f2a;
+  --dui-text-muted: #6d645a;
+  --dui-accent: #765b36;
+  --dui-icon-filter: none;
+}
+
+/* Main header, menu bar, and toolbar surfaces. */
+html[data-docs-ui-theme] :is(
+    #docs-chrome,
+    #docs-header,
+    #docs-header-container,
+    #docs-titlebar,
+    #docs-titlebar-container,
+    #docs-menubar,
+    #docs-menubars,
+    #docs-toolbar-wrapper,
+    #docs-primary-toolbars,
+    .docs-titlebar,
+    .docs-titlebar-buttons,
+    .docs-menubar,
+    .docs-toolbar,
+    .goog-toolbar
+  ) {
+  background-color: var(--dui-surface) !important;
+  border-color: var(--dui-border) !important;
+  color: var(--dui-text) !important;
+}
+
+/* The horizontal ruler is interface chrome, not document content. */
+html[data-docs-ui-theme] :is(
+    #kix-horizontal-ruler,
+    .docs-ruler-mask
+  ) {
+  background-color: var(--dui-surface-raised) !important;
+  border-color: var(--dui-border) !important;
+}
+
+/* Override Docs' pageless-mode ruler fill, which is itself !important. */
+html[data-docs-ui-theme] body.docs-body-pageless
+  #kix-horizontal-ruler-container
+  :is(
+    .docs-horizontal-ruler,
+    .docs-ruler-background-inner,
+    .docs-ruler-mask
+  ),
+html[data-docs-ui-theme] body.docs-body-pageless .docs-vertical-ruler {
+  background-color: var(--dui-surface-raised) !important;
+}
+
+/* Top-level labels and toolbar controls. */
+html[data-docs-ui-theme] :is(
+    .docs-menubar .goog-control,
+    .docs-menubar .goog-control-disabled,
+    .goog-toolbar-button,
+    .goog-toolbar-menu-button,
+    .goog-toolbar-combo-button,
+    .goog-toolbar-select,
+    .goog-toolbar-text-button,
+    .docs-toolbar-mode-switcher
+  ) {
+  border-color: transparent !important;
+  color: var(--dui-text) !important;
+}
+
+html[data-docs-ui-theme] :is(
+    .goog-toolbar-button,
+    .goog-toolbar-menu-button,
+    .goog-toolbar-combo-button,
+    .goog-toolbar-select,
+    .goog-toolbar-text-button,
+    #docs-toolbar-mode-switcher,
+    .docs-omnibox-input
+  ) {
+  background-color: var(--dui-surface-raised) !important;
+}
+
+html[data-docs-ui-theme] .docs-omnibox-input {
+  border-color: var(--dui-border) !important;
+  color: var(--dui-text) !important;
+}
+
+html[data-docs-ui-theme] :is(
+    .goog-toolbar-combo-button-input,
+    .goog-toolbar-select-input
+  ) {
+  background-color: transparent !important;
+}
+
+/*
+ * Docs overlays a visible title label on an input whose resting text color
+ * matches the header. Keeping that relationship prevents a doubled/outlined
+ * title while still making the real input readable during editing.
+ */
+html[data-docs-ui-theme] .docs-title-input {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: var(--dui-surface) !important;
+}
+
+html[data-docs-ui-theme] :is(
+    .docs-title-input-label,
+    .docs-title-input-label-inner
+  ) {
+  color: var(--dui-text) !important;
+}
+
+html[data-docs-ui-theme] .docs-title-input:hover {
+  border-color: var(--dui-border) !important;
+}
+
+html[data-docs-ui-theme] .docs-title-input:focus {
+  background-color: var(--dui-surface-raised) !important;
+  border-color: var(--dui-accent) !important;
+  color: var(--dui-text) !important;
+}
+
+html[data-docs-ui-theme] :is(
+    .docs-menubar .goog-control-hover,
+    .docs-menubar .goog-control-open,
+    .goog-toolbar-button-hover,
+    .goog-toolbar-menu-button-hover,
+    .goog-toolbar-combo-button-hover,
+    .goog-toolbar-button-open,
+    .goog-toolbar-menu-button-open
+  ) {
+  background-color: var(--dui-surface-hover) !important;
+  border-color: var(--dui-border) !important;
+}
+
+/* Document-tabs/outline navigation introduced in the current Docs UI. */
+html[data-docs-ui-theme] :is(
+    .left-sidebar-container,
+    .left-sidebar-container-content,
+    .navigation-widget,
+    .navigation-widget-content,
+    .outlines-widget,
+    .outlines-widget-chaptered,
+    .kix-outlines-widget-header-container,
+    .kix-outlines-widget-header-contents
+  ) {
+  background-color: var(--dui-surface-raised) !important;
+  border-color: var(--dui-border) !important;
+  color: var(--dui-text) !important;
+}
+
+html[data-docs-ui-theme] .navigation-widget :is(
+    .navigation-widget-header,
+    .chapter-item,
+    .chapter-item-label,
+    .chapter-label-container,
+    .chapter-label-content,
+    .chapter-item-buttons-container
+  ) {
+  color: var(--dui-text) !important;
+}
+
+html[data-docs-ui-theme] .navigation-widget
+  .chapter-item-label-and-buttons-container {
+  background-color: transparent !important;
+}
+
+html[data-docs-ui-theme] .navigation-widget
+  .chapter-item-label-and-buttons-container:not(
+    .chapter-item-label-and-buttons-container-selected
+  ):hover {
+  background-color: var(--dui-surface-hover) !important;
+}
+
+html[data-docs-ui-theme] .navigation-widget
+  .chapter-item-label-and-buttons-container-selected {
+  background-color: var(--dui-surface-active) !important;
+}
+
+html[data-docs-ui-theme] .navigation-widget
+  .chapter-item-label-and-buttons-container-selected :is(
+    .chapter-label-content,
+    .docs-icon
+  ) {
+  color: var(--dui-accent) !important;
+}
+
+html[data-docs-ui-theme] :is(
+    .goog-toolbar-button-checked,
+    .goog-toolbar-menu-button-checked,
+    .goog-toolbar-button-active,
+    .goog-toolbar-menu-button-active
+  ) {
+  background-color: var(--dui-surface-active) !important;
+  border-color: var(--dui-border) !important;
+}
+
+/* Pop-up menus and their interactive states. */
+html[data-docs-ui-theme] :is(
+    .goog-menu,
+    .goog-submenu,
+    .goog-menuheader,
+    .docs-material-gm-ltr .goog-menu,
+    .docs-material-gm-rtl .goog-menu
+  ) {
+  background-color: var(--dui-surface-raised) !important;
+  border-color: var(--dui-border) !important;
+  color: var(--dui-text) !important;
+}
+
+html[data-docs-ui-theme] :is(
+    .goog-menuitem,
+    .goog-menuitem-content,
+    .goog-menuitem-highlight,
+    .goog-menuitem-hover,
+    .goog-submenu-arrow
+  ) {
+  color: var(--dui-text) !important;
+}
+
+html[data-docs-ui-theme] :is(
+    .goog-menuitem-highlight,
+    .goog-menuitem-hover
+  ) {
+  background-color: var(--dui-surface-hover) !important;
+  border-color: transparent !important;
+}
+
+html[data-docs-ui-theme] :is(
+    .goog-menuitem-disabled,
+    .goog-menuitem-disabled .goog-menuitem-content
+  ) {
+  color: var(--dui-text-muted) !important;
+}
+
+html[data-docs-ui-theme] :is(
+    .goog-menuseparator,
+    .goog-toolbar-separator
+  ) {
+  border-color: var(--dui-border) !important;
+}
+
+/* Dialogs, side panels, comments, tooltips, and ancillary UI. */
+html[data-docs-ui-theme] :is(
+    .docs-dialog,
+    .modal-dialog,
+    .docs-sidebar,
+    .docs-sidebar-tabs,
+    .docs-explore-sidebar,
+    .docs-companion-app-switcher-container,
+    .docs-companion-app-switcher-button,
+    .docs-comment-bubble,
+    .docs-revisions-sidebar,
+    .goog-tooltip,
+    .docs-material-gm-tooltip
+  ) {
+  background-color: var(--dui-surface-raised) !important;
+  border-color: var(--dui-border) !important;
+  color: var(--dui-text) !important;
+}
+
+html[data-docs-ui-theme] :is(
+    .docs-dialog-title,
+    .modal-dialog-title,
+    .docs-dialog-content,
+    .modal-dialog-content,
+    .docs-sidebar,
+    .docs-comment-bubble
+  ) {
+  color: var(--dui-text) !important;
+}
+
+/* Common form controls inside Docs-owned UI. */
+html[data-docs-ui-theme] :is(
+    .docs-dialog,
+    .modal-dialog,
+    .goog-menu,
+    .docs-sidebar
+  ) :is(input, select, textarea) {
+  background-color: var(--dui-surface) !important;
+  border-color: var(--dui-border) !important;
+  color: var(--dui-text) !important;
+}
+
+html[data-docs-ui-theme] :is(
+    .docs-dialog,
+    .modal-dialog,
+    .goog-menu,
+    .docs-sidebar
+  ) :is(input, textarea)::placeholder {
+  color: var(--dui-text-muted) !important;
+}
+
+/* Legacy Docs icon sprites are dark bitmaps, so only the dark preset remaps them. */
+html[data-docs-ui-theme="dark"] :is(
+    #docs-chrome,
+    .goog-menu,
+    .docs-dialog,
+    .docs-sidebar,
+    .navigation-widget
+  ) .docs-icon-img {
+  filter: var(--dui-icon-filter);
+}
+
+html[data-docs-ui-theme="custom"] :is(
+    #docs-chrome,
+    .goog-menu,
+    .docs-dialog,
+    .docs-sidebar,
+    .navigation-widget
+  ) .docs-icon-img {
+  filter: var(--dui-icon-filter);
+}
+
+/* Keep keyboard focus visible against either palette. */
+html[data-docs-ui-theme] :is(
+    .goog-toolbar-button,
+    .goog-toolbar-menu-button,
+    .goog-menuitem,
+    .docs-menubar .goog-control
+  ):focus-visible {
+  outline: 2px solid var(--dui-accent) !important;
+  outline-offset: 1px;
+}

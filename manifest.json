@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Docs UI Colors",
+  "version": "0.2.0",
+  "description": "Choose a calmer color theme for the Google Docs interface without changing the document page.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Docs UI Colors",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://docs.google.com/document/*"],
+      "css": ["theme.css"],
+      "js": ["palette.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
